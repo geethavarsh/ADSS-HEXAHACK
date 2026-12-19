@@ -1,0 +1,47 @@
+
+============================================================
+FINAL ORIGINAL vs FINE-TUNED COMPARISON
+============================================================
+
+Successfully evaluated : 199
+
+AVERAGE OUTPUT SNR
+Original               : 6.201 dB
+Fine-tuned             : 10.475 dB
+Difference             : +4.274 dB
+
+AVERAGE STOI
+Original               : 0.7689
+Fine-tuned             : 0.8385
+Difference             : +0.0696
+
+AVERAGE PESQ
+Original               : 1.5094
+Fine-tuned             : 2.0597
+Difference             : +0.5503
+
+AVERAGE DEEPFILTER RTF
+Original               : 0.1821
+Fine-tuned             : 0.1807
+
+WIN COUNTS
+
+SNR
+Fine-tuned             : 185
+Original               : 14
+Tie                    : 0
+
+STOI
+Fine-tuned             : 185
+Original               : 14
+Tie                    : 0
+
+PESQ
+Fine-tuned             : 189
+Original               : 10
+Tie                    : 0
+
+CSV:
+/home/ganesh/SIH_ANC/final_model_comparison/original_vs_finetuned_199_testcases.csv
+
+============================================================
