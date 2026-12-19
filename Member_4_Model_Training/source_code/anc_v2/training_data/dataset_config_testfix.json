@@ -1,0 +1,56 @@
+{
+  "train": [
+    [
+      "speech_train.hdf5",
+      1.0,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      "combined_noise_train.hdf5",
+      1.0,
+      null,
+      null,
+      null,
+      null
+    ]
+  ],
+  "valid": [
+    [
+      "speech_valid.hdf5",
+      1.0,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      "noise_valid.hdf5",
+      1.0,
+      null,
+      null,
+      null,
+      null
+    ]
+  ],
+  "test": [
+    [
+      "speech_valid.hdf5",
+      1.0,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      "noise_valid.hdf5",
+      1.0,
+      null,
+      null,
+      null,
+      null
+    ]
+  ]
+}
