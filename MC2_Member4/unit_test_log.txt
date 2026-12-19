@@ -1,0 +1,7 @@
+test_snr (test_dataset.TestDataset.test_snr) ... ok
+test_split (test_dataset.TestDataset.test_split) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK
