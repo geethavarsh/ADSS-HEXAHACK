@@ -1,0 +1,12 @@
+ADSS UDP LiveCom — historical baseline summary (not raw terminal log)
+Source: ADSS_UDP_LiveCom_Manual.pdf, December 15, 2026
+Processed frames: 10058
+Audio duration: 107.3 s
+Mean inference: 6.34 ms
+Deadline misses: 14
+UDP sends: 20116
+Local drops: 0
+Shutdown: clean Ctrl+C
+Reported speech: clear; mild residual noise; no audible interruptions
+Google Meet: successful (reported)
+600-second stability criterion: not established by this baseline.

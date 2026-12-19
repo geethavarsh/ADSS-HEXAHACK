@@ -1,0 +1,243 @@
+=== CHECKPOINTS ===
+total 141M
+-rw-r--r-- 1 ganesh ganesh 8.4M Sep 23 17:40 model_121.ckpt.best
+-rw-r--r-- 1 ganesh ganesh 8.4M Sep 23 19:47 model_122.ckpt.best
+-rw-r--r-- 1 ganesh ganesh 8.4M Sep 23 21:53 model_123.ckpt
+-rw-r--r-- 1 ganesh ganesh 8.4M Sep 23 21:53 model_123.ckpt.best
+-rw-r--r-- 1 ganesh ganesh 8.4M Sep 24 00:01 model_124.ckpt
+-rw-r--r-- 1 ganesh ganesh 8.4M Sep 24 00:01 model_124.ckpt.best
+-rw-r--r-- 1 ganesh ganesh 8.4M Sep 24 02:07 model_125.ckpt
+-rw-r--r-- 1 ganesh ganesh 8.4M Sep 24 02:07 model_125.ckpt.best
+-rw-r--r-- 1 ganesh ganesh  25M Sep 23 21:46 opt_123.ckpt
+-rw-r--r-- 1 ganesh ganesh  25M Sep 23 23:53 opt_124.ckpt
+-rw-r--r-- 1 ganesh ganesh  25M Sep 24 01:59 opt_125.ckpt
+=== CONFIG ===
+[train]
+seed = 43
+device = 
+model = deepfilternet3
+jit = false
+mask_only = false
+df_only = false
+batch_size = 4
+batch_size_eval = 4
+num_workers = 2
+max_sample_len_s = 3.0
+p_atten_lim = 0.0
+overfit = false
+max_epochs = 125
+log_freq = 100
+log_timings = True
+validation_criteria = loss
+validation_criteria_rule = min
+early_stopping_patience = 25
+global_ds_sampling_f = 1
+num_prefetch_batches = 8
+dataloader_snrs = -5,-4,-3,-2,-1
+detect_anomaly = false
+batch_size_scheduling = 
+start_eval = false
+validation_set_caching = false
+cp_blacklist = 
+dataloader_gains = -6,0,6
+
+[distortion]
+p_reverb = 0.1
+p_bandwidth_ext = 0.0
+p_clipping = 0.0
+p_air_absorption = 0.0
+p_zeroing = 0.0
+p_interfer_sp = 0.0
+
+[df]
+sr = 48000
+fft_size = 960
+hop_size = 480
+nb_erb = 32
+nb_df = 96
+norm_tau = 1
+lsnr_max = 35
+lsnr_min = -15
+min_nb_erb_freqs = 2
+pad_mode = output
+df_order = 5
+df_lookahead = 2
+
+[deepfilternet]
+conv_lookahead = 2
+conv_ch = 64
+conv_depthwise = True
+emb_hidden_dim = 256
+emb_num_layers = 3
+enc_linear_groups = 32
+linear_groups = 16
+conv_dec_mode = transposed
+convt_depthwise = False
+mask_pf = False
+df_hidden_dim = 256
+df_num_layers = 2
+dfop_method = df
+group_shuffle = False
+conv_kernel = 1,3
+df_gru_skip = groupedlinear
+df_pathway_kernel_size_t = 5
+enc_concat = False
+conv_kernel_inp = 3,3
+emb_gru_skip = none
+df_n_iter = 1
+convt_kernel = 1,3
+lsnr_dropout = False
+emb_gru_skip_enc = none
+pf_beta = 0.02
+
+[localsnrloss]
+factor = 1e-3
+
+[maskloss]
+factor = 0
+mask = spec
+gamma = 0.3
+gamma_pred = 0.3
+f_under = 1
+max_freq = 0
+
+[spectralloss]
+factor_magnitude = 0
+factor_complex = 0
+gamma = 0.3
+factor_under = 1
+
+[dfalphaloss]
+factor = 0.0
+
+[multiresspecloss]
+factor = 500
+factor_complex = 500
+gamma = 0.3
+fft_sizes = 256,512,1024,2048
+
+[optim]
+lr = 0.00001
+momentum = 0
+weight_decay = 1e-12
+weight_decay_end = 0.01
+optimizer = adamw
+lr_min = 1e-06
+lr_warmup = 0.000005
+warmup_epochs = 3
+lr_cycle_mul = 1.0
+lr_cycle_decay = 0.5
+lr_cycle_limit = 1
+lr_update_per_epoch = False
+lr_cycle_epochs = -1
+
+[sdrloss]
+factor = 0.0
+segmental_ws = 0
+
+[asrloss]
+factor = 0
+factor_lm = 0
+loss_lm = CrossEntropy
+model = base.en
+
+=== HISTORY ===
+  794  print("✓ DeepFilterNet3 output is unchanged")
+  891  target = 'echo "[4/6] RUNNING DEEPFILTERNET3"'
+  895          "ERROR: Could not find [4/6] RUNNING DEEPFILTERNET3. No changes made."
+ 1079      "6. DeepFilterNet3 Enhanced Speech - Analog Waveform"
+ 1383      "5. DeepFilterNet3 Enhanced Speech - Analog Waveform"
+ 1546  cd ~/SIH_ANC && source .venv_dfnet/bin/activate && mkdir -p snr_-1_to_-10/dfn_output && for snr in {-1..-10}; do     echo "=================================";     echo "Processing SNR ${snr} dB";     echo "=================================";      deepFilter         "snr_-1_to_-10/input/SNR_${snr}dB_input.wav"         --output-dir snr_-1_to_-10/dfn_output;  done
+ 1549  cd ~/SIH_ANC && mkdir -p snr_-1_to_-10/LISTEN && for snr in {-1..-10}; do     cp "snr_-1_to_-10/input/SNR_${snr}dB_input.wav"        "snr_-1_to_-10/LISTEN/${snr}dB_1_NOISY.wav";      cp "snr_-1_to_-10/dfn_output/SNR_${snr}dB_input_DeepFilterNet3.wav"        "snr_-1_to_-10/LISTEN/${snr}dB_2_DFN_OUTPUT.wav"; done
+ 1551  cd ~/SIH_ANC && mkdir -p snr_-1_to_-10/LISTEN && for snr in {-1..-10}; do     cp "snr_-1_to_-10/input/SNR_${snr}dB_input.wav"        "snr_-1_to_-10/LISTEN/${snr}dB_1_NOISY.wav";      cp "snr_-1_to_-10/dfn_output/SNR_${snr}dB_input_DeepFilterNet3.wav"        "snr_-1_to_-10/LISTEN/${snr}dB_2_DFN_OUTPUT.wav"; done
+ 1555  for snr in -1 -2; do     deepFilter "copter_snr_test/input/COPTER_${snr}dB.wav"         --output-dir copter_snr_test/output; done
+ 1559  cd ~/SIH_ANC && echo "===== TRAINING/DATASET FILES =====" && find . -maxdepth 3 -type f \( -name "*.py" -o -name "*.toml" -o -name "*.ini" -o -name "*.yaml" -o -name "*.yml" \) | grep -Ei "train|dataset|finetun|config|snr" | sort
+ 1560  cd ~/SIH_ANC && source .venv_dfnet/bin/activate && mkdir -p ~/SIH_ANC/SAFE_BACKUP_PRETRAINED_DFN3 && cp -a ~/.cache/DeepFilterNet/DeepFilterNet3/. ~/SIH_ANC/SAFE_BACKUP_PRETRAINED_DFN3/ && echo "===== BACKUP CREATED =====" && ls -lh ~/SIH_ANC/SAFE_BACKUP_PRETRAINED_DFN3/checkpoints/ && echo "===== ORIGINAL =====" && sha256sum ~/.cache/DeepFilterNet/DeepFilterNet3/checkpoints/model_120.ckpt.best && echo "===== BACKUP =====" && sha256sum ~/SIH_ANC/SAFE_BACKUP_PRETRAINED_DFN3/checkpoints/model_120.ckpt.best
+ 1562  grep -RniE "model_120|DeepFilterNet3|checkpoint|resume|finetune|epochs|learning.rate|lr" anc_v2/scripts copter_finetune dfnet3_custom_finetune 2>/dev/null | head -100
+ 1563  cd ~/SIH_ANC && source .venv_dfnet/bin/activate && rm -rf low_snr_finetune && cp -a copter_finetune low_snr_finetune && rm -rf low_snr_finetune/checkpoints && mkdir -p low_snr_finetune/checkpoints && cp SAFE_BACKUP_PRETRAINED_DFN3/checkpoints/model_120.ckpt.best    low_snr_finetune/checkpoints/model_120.ckpt.best && echo "===== LOW-SNR EXPERIMENT CREATED =====" && echo "Original pretrained model: UNTOUCHED" && echo "LiveCom: UNTOUCHED" && echo "Experimental checkpoint:" && ls -lh low_snr_finetune/checkpoints/
+ 1564  cd ~/SIH_ANC && source .venv_dfnet/bin/activate && sed -n '1,260p' snr_dataset_test/generate_random_training_dataset.py
+ 1565  cd ~/SIH_ANC && source .venv_dfnet/bin/activate && cp snr_dataset_test/generate_random_training_dataset.py    snr_dataset_test/generate_random_training_dataset_BEFORE_LOW_SNR.py && python3 - <<'PY'
+p = Path("snr_dataset_test/generate_random_training_dataset.py")
+    'OUTPUT = ROOT / "random_finetune_dataset"',
+    'OUTPUT = ROOT / "low_snr_training_dataset"'
+s = s.replace("NUM_TRAIN = 1500", "NUM_TRAIN = 1200")
+        "OUTPUT =", "NUM_TRAIN", "NUM_VALID",
+ 1566  cd ~/SIH_ANC && source .venv_dfnet/bin/activate && python3 snr_dataset_test/generate_random_training_dataset.py
+ 1567  echo "===== DATASET CREATED =====" && du -sh ~/SIH_ANC/low_snr_training_dataset && find ~/SIH_ANC/low_snr_training_dataset -maxdepth 2 -type f | head -40
+ 1568  cd ~/SIH_ANC && source .venv_dfnet/bin/activate && echo "===== LOW SNR DATASET =====" && find low_snr_training_dataset -maxdepth 3 -type f | head -30 && echo "===== WORKING COPTER CONFIG =====" && cat copter_finetune/config.ini && echo "===== COPTER DATASET FILES =====" && find copter_finetune -maxdepth 2 -type f | sort | head -50
+ 1569  cd ~/SIH_ANC && source .venv_dfnet/bin/activate && echo "===== OLD TRAIN COMMAND =====" && grep -iE "python|df-train|train.py|dataset|hdf5|h5|csv" copter_finetune/train.log | head -50 && echo "===== DATASET CONFIGS =====" && find ~/SIH_ANC -type f \( -name "*.cfg" -o -name "*.json" -o -name "*.hdf5" -o -name "*.h5" \) 2>/dev/null | grep -E "copter|rescue|dataset|train" | head -80
+ 1570  cd ~/SIH_ANC && source .venv_dfnet/bin/activate && echo "===== HDF5 CREATION SCRIPTS =====" && grep -RniE "TRAIN_SET_SPEECH|TRAIN_SET_NOISE|h5py|create_dataset|write.*hdf5|dataset.cfg" --include="*.py" --include="*.sh" ~/SIH_ANC 2>/dev/null | grep -v ".venv" | head -120
+ 1571  cd ~/SIH_ANC && source .venv_dfnet/bin/activate && python3 DeepFilterNet/DeepFilterNet/df/scripts/prepare_data.py --help
+ 1572  cd ~/SIH_ANC && source .venv_dfnet/bin/activate && mkdir -p low_snr_hdf5 && find "$PWD/low_snr_training_dataset/train/clean" -type f -iname "*.wav" | sort > low_snr_hdf5/train_speech.txt && find "$PWD/low_snr_training_dataset/train/noisy" -type f -iname "*.wav" | sort > low_snr_hdf5/train_noisy.txt && find "$PWD/low_snr_training_dataset/valid/clean" -type f -iname "*.wav" | sort > low_snr_hdf5/valid_speech.txt && find "$PWD/low_snr_training_dataset/valid/noisy" -type f -iname "*.wav" | sort > low_snr_hdf5/valid_noisy.txt && find "$PWD/low_snr_training_dataset/test/clean" -type f -iname "*.wav" | sort > low_snr_hdf5/test_speech.txt && find "$PWD/low_snr_training_dataset/test/noisy" -type f -iname "*.wav" | sort > low_snr_hdf5/test_noisy.txt && echo "===== FILE COUNTS =====" && wc -l low_snr_hdf5/*.txt
+ 1573  cd ~/SIH_ANC && source .venv_dfnet/bin/activate && rm -f low_snr_hdf5/*.hdf5 && PREP="DeepFilterNet/DeepFilterNet/df/scripts/prepare_data.py" && python3 "$PREP" speech low_snr_hdf5/train_speech.txt low_snr_hdf5/TRAIN_SPEECH.hdf5 --sr 48000 --mono && python3 "$PREP" noisy low_snr_hdf5/train_noisy.txt low_snr_hdf5/TRAIN_NOISY.hdf5 --sr 48000 --mono && python3 "$PREP" speech low_snr_hdf5/valid_speech.txt low_snr_hdf5/VALID_SPEECH.hdf5 --sr 48000 --mono && python3 "$PREP" noisy low_snr_hdf5/valid_noisy.txt low_snr_hdf5/VALID_NOISY.hdf5 --sr 48000 --mono && python3 "$PREP" speech low_snr_hdf5/test_speech.txt low_snr_hdf5/TEST_SPEECH.hdf5 --sr 48000 --mono && python3 "$PREP" noisy low_snr_hdf5/test_noisy.txt low_snr_hdf5/TEST_NOISY.hdf5 --sr 48000 --mono && echo "========== HDF5 COMPLETE ==========" && ls -lh low_snr_hdf5/*.hdf5
+for p in sorted(Path("low_snr_hdf5").glob("*.hdf5")):
+ROOT = Path("low_snr_training_dataset")
+for split in ["train", "valid", "test"]:
+ 1577  echo "===== COUNTS =====" && find low_snr_training_dataset/train/noise -name "*.wav" | wc -l && find low_snr_training_dataset/valid/noise -name "*.wav" | wc -l && find low_snr_training_dataset/test/noise -name "*.wav" | wc -l
+ 1578  cd ~/SIH_ANC && source .venv_dfnet/bin/activate && cat > low_snr_hdf5/dataset.cfg <<'EOF'
+  "train": [
+    ["TRAIN_SPEECH.hdf5", 100],
+    ["TRAIN_NOISE.hdf5", 100]
+ 1580  cat low_snr_hdf5/dataset.cfg4
+ 1581  cd ~/SIH_ANC && source .venv_dfnet/bin/activate && echo "===== LOW-SNR DATASET CONFIG =====" && cat low_snr_hdf5/dataset.cfg
+ 1582  cd ~/SIH_ANC && source .venv_dfnet/bin/activate && echo "===== CREATING LOW-SNR FINETUNE MODEL =====" && rm -rf LOW_SNR_FINETUNE_DFN3 && mkdir -p LOW_SNR_FINETUNE_DFN3/checkpoints && cp SAFE_BACKUP_PRETRAINED_DFN3/checkpoints/model_120.ckpt.best    LOW_SNR_FINETUNE_DFN3/checkpoints/model_120.ckpt.best && cp copter_finetune/config.ini    LOW_SNR_FINETUNE_DFN3/config.ini && echo "===== CHECKPOINT =====" && ls -lh LOW_SNR_FINETUNE_DFN3/checkpoints/ && echo "===== HASH COMPARISON =====" && sha256sum SAFE_BACKUP_PRETRAINED_DFN3/checkpoints/model_120.ckpt.best LOW_SNR_FINETUNE_DFN3/checkpoints/model_120.ckpt.best && echo "===== READY ====="
+p = Path("LOW_SNR_FINETUNE_DFN3/config.ini")
+print("===== TRAINING SETTINGS =====")
+ 1584  cd ~/SIH_ANC && source .venv_dfnet/bin/activate && python3 DeepFilterNet/DeepFilterNet/df/train.py --help | head -80
+ 1585  cd ~/SIH_ANC && source .venv_dfnet/bin/activate && python3 DeepFilterNet/DeepFilterNet/df/train.py low_snr_hdf5/dataset.cfg low_snr_hdf5 LOW_SNR_FINETUNE_DFN3
+ 1586  cd ~/SIH_ANC && source .venv_dfnet/bin/activate && find "$PWD/low_snr_training_dataset/train/noise" -type f -iname "*.wav" | sort > low_snr_hdf5/train_noise.txt && find "$PWD/low_snr_training_dataset/valid/noise" -type f -iname "*.wav" | sort > low_snr_hdf5/valid_noise.txt && find "$PWD/low_snr_training_dataset/test/noise" -type f -iname "*.wav" | sort > low_snr_hdf5/test_noise.txt && echo "===== NOISE LIST COUNTS =====" && wc -l low_snr_hdf5/*_noise.txt && python3 DeepFilterNet/DeepFilterNet/df/scripts/prepare_data.py noise low_snr_hdf5/train_noise.txt low_snr_hdf5/TRAIN_NOISE.hdf5 --sr 48000 --mono && python3 DeepFilterNet/DeepFilterNet/df/scripts/prepare_data.py noise low_snr_hdf5/valid_noise.txt low_snr_hdf5/VALID_NOISE.hdf5 --sr 48000 --mono && python3 DeepFilterNet/DeepFilterNet/df/scripts/prepare_data.py noise low_snr_hdf5/test_noise.txt low_snr_hdf5/TEST_NOISE.hdf5 --sr 48000 --mono && echo "===== REAL NOISE HDF5 CREATED =====" && ls -lh low_snr_hdf5/*NOISE.hdf5
+root = Path("low_snr_hdf5")
+    "TRAIN_SPEECH.hdf5",
+    "TRAIN_NOISE.hdf5",
+ 1588  echo "===== BACKUP SAFETY CHECK =====" && sha256sum SAFE_BACKUP_PRETRAINED_DFN3/checkpoints/model_120.ckpt.best LOW_SNR_FINETUNE_DFN3/checkpoints/model_120.ckpt.best
+ 1589  cd ~/SIH_ANC && source .venv_dfnet/bin/activate && python3 DeepFilterNet/DeepFilterNet/df/train.py low_snr_hdf5/dataset.cfg low_snr_hdf5 LOW_SNR_FINETUNE_DFN3
+ 1590  cd ~/SIH_ANC && source .venv_dfnet/bin/activate && echo "===== FINETUNED CHECKPOINTS =====" && ls -lh LOW_SNR_FINETUNE_DFN3/checkpoints/ && echo "===== BEST POINTER =====" && cat LOW_SNR_FINETUNE_DFN3/checkpoints/.best 2>/dev/null || true && echo && echo "===== BACKUP STILL SAFE =====" && sha256sum SAFE_BACKUP_PRETRAINED_DFN3/checkpoints/model_120.ckpt.best
+ 1591  cd ~/SIH_ANC && source .venv_dfnet/bin/activate && echo "===== CONFIG =====" && grep -E "max_epochs|lr =|dataloader_snrs" LOW_SNR_FINETUNE_DFN3/config.ini && echo "===== TRAINING EPOCHS =====" && grep -Ei "epoch|checkpoint|validation|finished training" LOW_SNR_FINETUNE_DFN3/train.log | tail -80
+p = Path("LOW_SNR_FINETUNE_DFN3/config.ini")
+ 1593  cd ~/SIH_ANC && source .venv_dfnet/bin/activate && echo "===== STARTING LOW-SNR FINETUNING 121 -> 125 =====" && python3 DeepFilterNet/DeepFilterNet/df/train.py low_snr_hdf5/dataset.cfg low_snr_hdf5 LOW_SNR_FINETUNE_DFN3 2>&1 | tee LOW_SNR_FINETUNE_DFN3/train_121_125.log
+ 1603  explorer.exe "$(wslpath -w ~/SIH_ANC/LOW_SNR_FINETUNE_DFN3/summaries)"
+ 1604  ~/SIH_ANC/LOW_SNR_FINETUNE_DFN3/summaries
+ 1608  for snr in 1 2 3 4 5; do     cp "LOW_SNR_FINETUNE_DFN3/summaries/valid_noisy_snr-${snr}.wav"        "YESTERDAY_VS_TODAY/noisy_-${snr}dB.wav";      cp "LOW_SNR_FINETUNE_DFN3/summaries/valid_enh_snr-${snr}.wav"        "YESTERDAY_VS_TODAY/today_trained_-${snr}dB.wav";      cp "LOW_SNR_FINETUNE_DFN3/summaries/valid_clean_snr-${snr}.wav"        "YESTERDAY_VS_TODAY/clean_-${snr}dB.wav"; done
+ 1609  ~/.cache/deepfilter-stream/dfn3-512-v1/denoiser_model.onnx
+ 1610  which deepFilter
+ 1611  deepFilter --help | head -30
+ 1613  find ~/SIH_ANC/LOW_SNR_FINETUNE_DFN3 -type f \( -name "*.ckpt" -o -name "*.pt" -o -name "*.pth" -o -name "config.ini" \) 2>/dev/null | tail -30
+ 1614  deepFilter   --model-base-dir ~/SIH_ANC/LOW_SNR_FINETUNE_DFN3   --epoch 125   --output-dir ~/SIH_ANC/YESTERDAY_VS_TODAY/dfn_output   ~/SIH_ANC/YESTERDAY_VS_TODAY/noisy_-1dB.wav
+ 1615  for snr in 2 3 4 5; do     deepFilter       --model-base-dir ~/SIH_ANC/LOW_SNR_FINETUNE_DFN3       --epoch 125       --output-dir ~/SIH_ANC/YESTERDAY_VS_TODAY/dfn_output       ~/SIH_ANC/YESTERDAY_VS_TODAY/noisy_-${snr}dB.wav; done
+ 1620  mkdir -p ~/SIH_ANC/AFTER_TRAINING_TEST
+ 1621  for snr in 1 2 3 4 5; do     deepFilter       --model-base-dir ~/SIH_ANC/LOW_SNR_FINETUNE_DFN3       --epoch 125       --output-dir ~/SIH_ANC/AFTER_TRAINING_TEST       ~/SIH_ANC/snr_-1_to_-10/input/SNR_-${snr}dB_input.wav; done
+ 1622  ls -lh ~/SIH_ANC/AFTER_TRAINING_TEST
+ 1623  explorer.exe "$(wslpath -w ~/SIH_ANC/AFTER_TRAINING_TEST)"explorer.exe "$(wslpath -w ~/SIH_ANC/AFTER_TRAINING_TEST)"
+ 1626  history | grep -E "df.train|train.py|deepFilter|LOW_SNR_FINETUNE" | tail -30
+ 1627  grep -E "^(max_epochs|lr|learning_rate|batch_size|snrs|snr|resume|model)" ~/SIH_ANC/LOW_SNR_FINETUNE_DFN3/config.ini
+ 1628  ( echo "=== CHECKPOINTS ==="; ls -lh ~/SIH_ANC/LOW_SNR_FINETUNE_DFN3/checkpoints/;  echo "=== CONFIG ==="; cat ~/SIH_ANC/LOW_SNR_FINETUNE_DFN3/config.ini;  echo "=== HISTORY ==="; history | grep -Ei "train|df.train|deepFilter|LOW_SNR|FINETUNE";  echo "=== SCRIPTS ==="; find ~/SIH_ANC -maxdepth 3 -type f \( -iname "*train*.py" -o -iname "*finetune*.py" -o -iname "*dataset*.py" \) -print;  echo "=== DATASET ==="; find ~/SIH_ANC/low_snr_training_dataset -maxdepth 3 -type d | sort;  echo "=== LATEST CHECKPOINTS ==="; find ~/SIH_ANC/LOW_SNR_FINETUNE_DFN3/checkpoints -type f -name "*.ckpt" -printf '%T@ %p\n' | sort -nr | head -10; ) > ~/SIH_ANC/TRAINING_CHECK.txt 2>&1
+=== SCRIPTS ===
+/home/ganesh/SIH_ANC/anc_v2/scripts/pretrained_baseline.py
+/home/ganesh/SIH_ANC/anc_v2/scripts/pretrained_baseline_paired.py
+/home/ganesh/SIH_ANC/evaluate_finetuned.py
+/home/ganesh/SIH_ANC/export_finetuned_nojit.py
+/home/ganesh/SIH_ANC/snr_dataset_test/compare_original_vs_finetuned.py
+/home/ganesh/SIH_ANC/snr_dataset_test/generate_random_training_dataset.py
+/home/ganesh/SIH_ANC/snr_dataset_test/generate_random_training_dataset_BEFORE_LOW_SNR.py
+/home/ganesh/SIH_ANC/export_finetuned_fixed.py
+=== DATASET ===
+/home/ganesh/SIH_ANC/low_snr_training_dataset
+/home/ganesh/SIH_ANC/low_snr_training_dataset/test
+/home/ganesh/SIH_ANC/low_snr_training_dataset/test/clean
+/home/ganesh/SIH_ANC/low_snr_training_dataset/test/noise
+/home/ganesh/SIH_ANC/low_snr_training_dataset/test/noisy
+/home/ganesh/SIH_ANC/low_snr_training_dataset/train
+/home/ganesh/SIH_ANC/low_snr_training_dataset/train/clean
+/home/ganesh/SIH_ANC/low_snr_training_dataset/train/noise
+/home/ganesh/SIH_ANC/low_snr_training_dataset/train/noisy
+/home/ganesh/SIH_ANC/low_snr_training_dataset/valid
+/home/ganesh/SIH_ANC/low_snr_training_dataset/valid/clean
+/home/ganesh/SIH_ANC/low_snr_training_dataset/valid/noise
+/home/ganesh/SIH_ANC/low_snr_training_dataset/valid/noisy
+=== LATEST CHECKPOINTS ===
+1790215627.4549178570 /home/ganesh/SIH_ANC/LOW_SNR_FINETUNE_DFN3/checkpoints/model_125.ckpt
+1790215199.4910287690 /home/ganesh/SIH_ANC/LOW_SNR_FINETUNE_DFN3/checkpoints/opt_125.ckpt
+1790208081.1928433120 /home/ganesh/SIH_ANC/LOW_SNR_FINETUNE_DFN3/checkpoints/model_124.ckpt
+1790207639.8849540710 /home/ganesh/SIH_ANC/LOW_SNR_FINETUNE_DFN3/checkpoints/opt_124.ckpt
+1790200431.8014212270 /home/ganesh/SIH_ANC/LOW_SNR_FINETUNE_DFN3/checkpoints/model_123.ckpt
+1790200001.4495294420 /home/ganesh/SIH_ANC/LOW_SNR_FINETUNE_DFN3/checkpoints/opt_123.ckpt
