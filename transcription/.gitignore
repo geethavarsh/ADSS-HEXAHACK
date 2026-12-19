@@ -1,0 +1,16 @@
+
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+venv/
+.env
+*.wav
+*.mp3
+*.pcm
+*.onnx
+*.bin
+.cache/
+models/
+.coverage
+htmlcov/
