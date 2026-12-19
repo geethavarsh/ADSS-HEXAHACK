@@ -1,0 +1,8 @@
+test_improvement (test_metrics.TestSNR.test_improvement) ... ok
+test_known_ratio (test_metrics.TestSNR.test_known_ratio) ... ok
+test_silent_reference (test_metrics.TestSNR.test_silent_reference) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
