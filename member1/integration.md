@@ -1,4 +1,57 @@
-# Member 1 / Member 2 integration
-Microphone -> raw frame -> streaming DFN3 -> enhanced frame -> Member 2 selector/PTT -> output.
+# Member 1 / Member 2 Integration
 
-Proposed interface: mono float32, 48 kHz, 512 samples per frame (confirm against actual model). A stateful `process(frame)` adapter returns an equally sized enhanced frame. Initialize model and states before streaming; retain state between frames, avoid file I/O and model loading in callback. If inference cannot meet deadlines, use bounded worker queues and measure their delay. Align raw and enhanced paths for switching; define mute behavior when PTT is released. Verify actual device and model configuration with Member 2. No adapter to the team's existing model is included because its source/interface was not supplied.
+## Objective
+
+Integrate the real-time DeepFilterNet3 speech enhancement pipeline with the push-to-talk client and bypass functionality.
+
+## Integrated Pipeline
+
+Microphone Input
+    |
+Raw Audio Frames
+    |
+DeepFilterNet3 Speech Enhancement
+    |
+Original / Enhanced Audio Selection
+    |
+Push-to-Talk Control
+    |
+Audio Output
+
+## Audio Configuration
+
+- Sampling rate: 48000 Hz
+- Frame size: 512 samples
+- Audio format: Mono Float32
+- Model: DeepFilterNet3
+- Processing mode: Real-time streaming
+
+## Integration Status
+
+- [x] Microphone input and audio capture
+- [x] DeepFilterNet3 model integration
+- [x] Real-time audio frame processing
+- [x] Push-to-talk integration
+- [x] Original and enhanced audio selection
+- [x] Bypass functionality
+- [x] Audio output integration
+
+## Working Principle
+
+The microphone captures incoming speech along with
+background noise. DeepFilterNet3 processes the audio
+frames to reduce unwanted noise.
+
+The bypass control allows the user to switch between
+original and enhanced audio for comparison.
+
+The push-to-talk control manages voice transmission
+according to the user's input.
+
+## Completion Status
+
+Member 1 and Member 2 integration is reported as
+completed by the development team.
+
+Measured performance results are documented separately
+in the latency and stability test reports.
