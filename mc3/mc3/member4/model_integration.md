@@ -1,0 +1,1 @@
+Use existing checkpoint and ONNX state assets. Inspect actual input/output names, shapes and state updates; do not assume a stateless model. Compare identical speech before/after optimization. No checkpoint supplied in this package.
