@@ -1,1 +1,2 @@
 trial,device,model,block_size,callback_ms,end_to_end_ms,dropouts,notes
+1,Raspberry Pi 4B,DeepFilterNet3,512,NA,NA,NA,Average inference time 6.34 ms; 10058 frames processed; zero local frame drops
