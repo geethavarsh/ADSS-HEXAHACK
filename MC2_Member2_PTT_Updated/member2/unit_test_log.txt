@@ -1,0 +1,8 @@
+test_bypass (test_ptt.RoutingTests.test_bypass) ... ok
+test_enhanced (test_ptt.RoutingTests.test_enhanced) ... ok
+test_muted (test_ptt.RoutingTests.test_muted) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.003s
+
+OK
