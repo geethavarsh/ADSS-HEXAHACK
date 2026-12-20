@@ -1,0 +1,9 @@
+# R3 — contribution index
+
+Original member work:
+
+- [HARPITHA_G / MC3](../../HARPITHA_G/MC3/)
+- [GANESH_A / MC3](../../GANESH_A/MC3/)
+- [AKSHEYAKUMARAN_D_L / MC3](../../AKSHEYAKUMARAN_D_L/MC3/)
+- [GEETHAVARSHINI_A / MC3](../../GEETHAVARSHINI_A/MC3/)
+- [JAYASRIVARUNI_J / MC3](../../JAYASRIVARUNI_J/MC3/)

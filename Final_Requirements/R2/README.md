@@ -1,0 +1,7 @@
+# R2 — contribution index
+
+Original member work:
+
+- [AKSHEYAKUMARAN_D_L / MC2](../../AKSHEYAKUMARAN_D_L/MC2/)
+- [GEETHAVARSHINI_A / MC2](../../GEETHAVARSHINI_A/MC2/)
+- [JAYASRIVARUNI_J / MC2](../../JAYASRIVARUNI_J/MC2/)

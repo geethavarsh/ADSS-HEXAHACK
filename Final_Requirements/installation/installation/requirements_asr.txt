@@ -1,0 +1,10 @@
+faster-whisper
+scipy
+numpy
+sounddevice
+transformers
+sentencepiece
+jiwer
+pytest
+pytest-cov
+cryptography
