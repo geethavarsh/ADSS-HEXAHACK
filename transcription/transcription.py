@@ -1,7 +1,7 @@
-
 import queue
 import threading
 import time
+from collections import deque
 from datetime import datetime, timezone
 
 import numpy as np
@@ -20,15 +20,17 @@ class Transcriber:
     ):
         self.language = language
         self.sample_rate = 48000
-        self.chunk_samples = int(
-            self.sample_rate * chunk_seconds
-        )
-
         self.callback = callback
-        self.audio_queue = queue.Queue(maxsize=500)
+
+        self.audio_queue = queue.Queue(maxsize=1500)
         self.running = False
         self.worker = None
         self.dropped_frames = 0
+
+        self.speech_threshold = 0.008
+        self.silence_seconds = 0.8
+        self.max_speech_seconds = 12
+        self.min_speech_seconds = 0.3
 
         print("Loading ASR model...", flush=True)
 
@@ -87,6 +89,11 @@ class Transcriber:
     def _process_audio(self):
 
         frames = []
+        pre_buffer = deque(maxlen=30)
+
+        speaking = False
+        silence_samples = 0
+        speech_samples = 0
         total_samples = 0
 
         while self.running or not self.audio_queue.empty():
@@ -97,29 +104,68 @@ class Transcriber:
             except queue.Empty:
                 continue
 
+            rms = np.sqrt(np.mean(frame ** 2))
+            voice_detected = rms >= self.speech_threshold
+
+            if not speaking:
+
+                pre_buffer.append(frame)
+
+                if voice_detected:
+
+                    speaking = True
+                    frames = list(pre_buffer)
+                    pre_buffer.clear()
+
+                    total_samples = sum(len(f) for f in frames)
+                    speech_samples = len(frame)
+                    silence_samples = 0
+
+                continue
+
             frames.append(frame)
             total_samples += len(frame)
 
-            if total_samples >= self.chunk_samples:
+            if voice_detected:
+                silence_samples = 0
+                speech_samples += len(frame)
 
-                audio = np.concatenate(frames)
+            else:
+                silence_samples += len(frame)
 
-                chunk = audio[:self.chunk_samples]
-                remaining = audio[self.chunk_samples:]
+            speech_ended = (
+                silence_samples >=
+                self.sample_rate * self.silence_seconds
+            )
 
-                frames = [remaining] if remaining.size else []
-                total_samples = remaining.size
+            maximum_reached = (
+                total_samples >=
+                self.sample_rate * self.max_speech_seconds
+            )
 
-                self._transcribe(chunk)
+            if speech_ended or maximum_reached:
 
-        if total_samples:
+                if speech_samples >= (
+                    self.sample_rate * self.min_speech_seconds
+                ):
+                    audio = np.concatenate(frames)
+                    self._transcribe(audio)
+
+                frames = []
+                speaking = False
+                silence_samples = 0
+                speech_samples = 0
+                total_samples = 0
+                pre_buffer.clear()
+
+        if frames and speech_samples >= (
+            self.sample_rate * self.min_speech_seconds
+        ):
             self._transcribe(np.concatenate(frames))
 
     def _transcribe(self, audio):
 
-        rms = np.sqrt(np.mean(audio ** 2))
-
-        if rms < 0.003:
+        if audio.size == 0 or np.sqrt(np.mean(audio ** 2)) < 0.003:
             return
 
         audio = resample_poly(
@@ -129,21 +175,31 @@ class Transcriber:
         start_time = time.perf_counter()
 
         try:
+
+            selected_language = self.language
+            if selected_language is None:
+                _, _, probabilities = self.model.detect_language(audio=audio)
+                allowed = [(lang, prob) for lang, prob in probabilities if lang in ('en', 'hi', 'te')]
+                selected_language = max(allowed, key=lambda x: x[1])[0] if allowed else 'en'
+            print('Detected language:', selected_language)
             segments, info = self.model.transcribe(
                 audio,
-                language=self.language,
+                language=selected_language,
+                task="transcribe",
                 beam_size=5,
+                repetition_penalty=1.0,
+                no_repeat_ngram_size=0,
+                max_new_tokens=None,
                 temperature=0.0,
-                vad_filter=False,
-                condition_on_previous_text=False,
-                repetition_penalty=1.2,
-                no_repeat_ngram_size=3
+                vad_filter=True,
+                vad_parameters=None,
+                condition_on_previous_text=False
             )
 
             text = " ".join(
                 segment.text.strip()
                 for segment in segments
-            )
+            ).strip()
 
             elapsed = time.perf_counter() - start_time
 
@@ -153,14 +209,14 @@ class Transcriber:
             event = {
                 "type": "transcript",
                 "text": text,
-                "language": self.language,
+                "language": selected_language,
                 "final": True,
                 "timestamp": datetime.now(
                     timezone.utc
                 ).isoformat()
             }
 
-            print("TRANSCRIPT:", text, flush=True)
+            print("\nTRANSCRIPT:", text, flush=True)
             print(f"Processing time: {elapsed:.2f}s")
 
             if self.callback:
@@ -174,6 +230,7 @@ class Transcriber:
         self.running = False
 
         if self.worker:
+
             self.worker.join(timeout=30)
 
             if self.worker.is_alive():
