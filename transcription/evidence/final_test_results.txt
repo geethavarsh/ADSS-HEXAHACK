@@ -1,0 +1,18 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.15, pytest-9.2.0, pluggy-1.7.0 -- ADSS_Transcription\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: ADSS_Transcription\transcription
+plugins: anyio-4.16.0, huggingface_hub-2.8.0
+collecting ... collected 9 items
+
+tests/test_transcription.py::test_valid_audio_frame PASSED               [ 11%]
+tests/test_transcription.py::test_invalid_frame_size PASSED              [ 22%]
+tests/test_transcription.py::test_invalid_sample_rate PASSED             [ 33%]
+tests/test_transcription.py::test_invalid_audio_values PASSED            [ 44%]
+tests/test_transcription.py::test_stereo_frame_rejection PASSED          [ 55%]
+tests/test_transcription.py::test_silence_handling PASSED                [ 66%]
+tests/test_transcription.py::test_start_and_stop PASSED                  [ 77%]
+tests/test_transcription.py::test_inactive_service PASSED                [ 88%]
+tests/test_transcription.py::test_queue_overflow PASSED                  [100%]
+
+============================== 9 passed in 2.53s ==============================
