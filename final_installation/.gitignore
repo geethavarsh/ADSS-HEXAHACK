@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+.ml_token
+*.key
+*.db
+*.sqlite*
+.venv/
+__pycache__/
+*.pyc
+logs/
+.coverage
+.pytest_cache/
+*.backup
+*.r5_backup

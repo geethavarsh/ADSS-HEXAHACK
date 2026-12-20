@@ -1,0 +1,6 @@
+numpy
+scipy
+onnxruntime
+sounddevice
+soundfile
+soxr
