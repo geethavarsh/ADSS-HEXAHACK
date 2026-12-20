@@ -1,0 +1,4 @@
+check,expected,actual,status
+Local tests,Pass,,Pending
+Application integration,Working,,Pending
+Requirement acceptance,Meets R5.2,,Pending
