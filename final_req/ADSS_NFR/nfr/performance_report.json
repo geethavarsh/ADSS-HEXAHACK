@@ -1,0 +1,12 @@
+{
+    "test_audio": "english_armoured_vehicle_+0dB.wav",
+    "audio_duration_s": 17.259,
+    "frames": 1618,
+    "average_processing_ms": 1.117,
+    "p95_processing_ms": 1.395,
+    "maximum_processing_ms": 9.742,
+    "frame_deadline_ms": 10.667,
+    "deadline_misses": 0,
+    "rtf": 0.1047,
+    "rtf_result": "PASS"
+}
