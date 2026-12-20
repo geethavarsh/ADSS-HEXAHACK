@@ -1,0 +1,2 @@
+import {test} from 'node:test'; import assert from 'node:assert/strict'; import {onboarding} from '../source_code/onboarding.mjs';
+test('five steps and replay',()=>{const m=new Map(), seen=[]; const o=onboarding({getItem:k=>m.get(k),setItem:(k,v)=>m.set(k,v)},k=>seen.push(k)); for(let i=0;i<5;i++)o.next(); assert.equal(seen.filter(Boolean).length,5); assert.equal(m.get('adss-onboarded'),'1'); o.replay(); assert.equal(seen.at(-1),'language');});

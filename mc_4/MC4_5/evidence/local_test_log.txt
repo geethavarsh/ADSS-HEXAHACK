@@ -1,0 +1,17 @@
+Starter module tests in generation environment; not integrated application evidence.
+TAP version 13
+# Subtest: five steps and replay
+ok 1 - five steps and replay
+  ---
+  duration_ms: 0.609547
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 52.471302
