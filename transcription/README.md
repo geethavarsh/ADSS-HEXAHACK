@@ -1,228 +1,126 @@
-\# ADSS – Live Speech Transcription
+# ADSS – Offline Multilingual Speech Transcription
 
+## Overview
 
+This module converts live English speech into English text and translates it into Hindi and Telugu using locally cached AI models. No external translation API is required during inference.
 
-\## Overview
+## Processing Pipeline
 
+Headset Microphone → Digital Gain → Audio Resampling → Speech Detection → Faster-Whisper → English Transcript → NLLB Translation → Hindi and Telugu Text
 
+## Technologies Used
 
-This module converts continuous audio streams into text using Faster Whisper. It is designed to receive enhanced speech from the DeepFilterNet3 noise suppression pipeline.
+- Python 3.13.15
+- Faster-Whisper Small INT8
+- CTranslate2
+- NLLB-200 Distilled 600M
+- PyTorch CPU
+- Hugging Face Transformers
+- NumPy and SciPy
+- SoundDevice
+- Pytest
 
+## Installation
 
+Create and activate a Python virtual environment.
 
-\## Technologies Used
+Install the dependencies:
 
+`python -m pip install -r requirements.txt`
 
+Download the Faster-Whisper model:
 
-\- Python
+`python -c "from faster_whisper import WhisperModel; WhisperModel('small',device='cpu',compute_type='int8')"`
 
-\- Faster Whisper Small
+Download the translation model:
 
-\- CTranslate2 INT8 CPU inference
+`python -c "from transformers import AutoTokenizer,AutoModelForSeq2SeqLM; n='facebook/nllb-200-distilled-600M'; AutoTokenizer.from_pretrained(n,src_lang='eng_Latn'); AutoModelForSeq2SeqLM.from_pretrained(n)"`
 
-\- NumPy and SciPy
+Internet access is required for initial dependency installation and model downloads.
 
-\- SoundDevice
+## Running the Application
 
-\- Pytest
+Identify available microphone devices:
 
-\- Multithreading and bounded audio queues
+`python -m sounddevice`
 
+Start live multilingual transcription:
 
+`python -X utf8 demo_mic.py --device 15`
 
-\## Processing Pipeline
+Device 15 was the tested headset microphone. Device numbers may differ on other computers.
 
-
-
-Audio Input → 512-Sample Frames → Audio Queue → 4-Second Audio Chunks → Resampling (48 kHz to 16 kHz) → Whisper ASR → Text Output
-
-
-
-\## Features
-
-
-
-\- Continuous speech-to-text conversion
-
-\- Offline speech recognition after model setup
-
-\- CPU-based inference
-
-\- Background thread processing
-
-\- Audio input validation
-
-\- Silence detection
-
-\- Queue overflow handling
-
-\- Timestamped transcript events
-
-\- Callback interface for backend integration
-
-
-
-\## Installation
-
-
-
-Install the required dependencies:
-
-
-
-```bash
-
-python -m pip install -r requirements.txt
-
-```
-
-
-
-Download and initialize the Whisper model once:
-
-
-
-```bash
-
-python -c "from faster\_whisper import WhisperModel; WhisperModel('small', device='cpu', compute\_type='int8')"
-
-```
-
-
-
-\## Recorded Audio Testing
-
-
-
-```bash
-
-python demo\_wav.py path/to/audio.wav
-
-```
-
-
-
-\## Live Microphone Testing
-
-
-
-List available audio devices:
-
-
-
-```bash
-
-python -m sounddevice
-
-```
-
-
-
-Run the microphone demo using the appropriate device index:
-
-
-
-```bash
-
-python demo\_mic.py --device 14
-
-```
-
-
+The current microphone demo expects 16 kHz mono input.
 
 Press Ctrl+C to stop the application.
 
+## Audio Configuration
 
-
-\## Automated Testing
-
-
-
-```bash
-
-python -m pytest tests -v
-
-```
-
-
-
-\## Observed Test Results
-
-
-
-| Parameter | Result |
-
+| Parameter | Value |
 |---|---|
+| Tested microphone | Immortal 171 |
+| Microphone sample rate | 16000 Hz |
+| Input channels | Mono |
+| Digital gain | 3x |
+| Internal sample rate | 48000 Hz |
+| Internal frame size | 512 samples |
+| ASR sample rate | 16000 Hz |
+| Input language | English |
+| Output languages | English, Hindi and Telugu |
 
-| Operating system | Windows |
+## Live Test Results
 
-| Python version | 3.13.15 |
+Test sentence: Hello, what are you doing?
 
-| ASR model | Whisper Small |
+- English: Hello, what are you doing?
+- Hindi: हैलो, आप क्या कर रहे हैं?
+- Telugu: హలో, మీరు ఏమి చేస్తున్నారు?
 
-| Computation | CPU INT8 |
-
-| Input sample rate | 48000 Hz |
-
-| Frame size | 512 samples |
-
-| Audio chunk duration | 4 seconds |
-
-| Average live ASR processing time | 1.58 seconds |
-
-| Dropped frames during live test | 0 |
-
+| Performance metric | Measured result |
+|---|---|
+| ASR processing time | 1.46 seconds |
+| Translation processing time | 1.72 seconds |
+| Combined computation time | 3.18 seconds |
 | Automated tests | 9/9 passed |
+| Test execution time | 2.70 seconds |
+| Dependency check | No broken requirements |
 
-| Test execution time | 2.66 seconds |
+Combined computation time excludes speech capture, silence detection and queue waiting.
 
-| Dependency verification | Passed |
+## Automated Testing
 
+Run:
 
+`python -m pytest tests -v`
 
-\## DeepFilterNet3 Integration
+The nine tests cover audio frame validation, sample rate validation, silence handling, service lifecycle and queue overflow handling.
 
+## Integration Interface
 
+The reusable Transcriber class accepts mono float32 audio at 48000 Hz in frames of 512 samples.
 
-The transcription module provides three main methods:
+Available methods:
 
+- start()
+- submit_frame(frame, sample_rate=48000)
+- stop()
 
+The transcript callback can be connected to the main application.
 
-\- `start()` – Starts the transcription worker.
+The integrated application should supply enhanced audio from its existing speech enhancement pipeline instead of opening another microphone.
 
-\- `submit\_frame()` – Accepts 512 mono float32 audio samples at 48 kHz.
+## Limitations
 
-\- `stop()` – Stops the transcription worker.
+- Translation is currently implemented in the standalone microphone demonstration.
+- Full enhanced-audio and dashboard integration requires verification.
+- Overall transcription and translation accuracy require larger evaluation datasets.
+- The tested dependency configuration is Windows-based. Linux and Raspberry Pi compatibility have not been verified.
+- NLLB model usage is subject to its non-commercial research license.
+- Model weights and virtual environments are not included in the source package.
 
+## References
 
-
-The enhancement pipeline should submit its processed audio frames to the transcription module. Speech recognition runs in a separate background thread.
-
-
-
-\## Limitations and Pending Integration
-
-
-
-\- Background noise affects speech recognition accuracy.
-
-\- Fixed audio chunks may split words or sentences.
-
-\- Transcription processing time is separate from audio communication latency.
-
-\- Actual DeepFilterNet3 integration is pending.
-
-\- Enhanced speech accuracy and WER improvement must be evaluated.
-
-\- Linux and Python 3.12 compatibility must be verified on the target ML laptop.
-
-\- Frontend transcript display integration is pending.
-
-
-
-\## Privacy
-
-
-
-Speech recognition runs locally after the model is downloaded. The module does not save raw audio or transcripts to files by default. Transcript output is displayed in the terminal and can be passed to an authorized backend through the callback interface.
-
+- https://github.com/SYSTRAN/faster-whisper
+- https://huggingface.co/facebook/nllb-200-distilled-600M
+- https://github.com/huggingface/transformers
+- https://pytorch.org/

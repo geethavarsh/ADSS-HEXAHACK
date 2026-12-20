@@ -1,0 +1,63 @@
+ADSS - FINAL MULTILINGUAL LIVE TEST
+
+Test Date: 20 December 2026
+
+HARDWARE CONFIGURATION
+Processor: Intel Core i5-12450H
+RAM: 15.7 GB
+Microphone: Immortal 171 Bluetooth Headset
+Input Sample Rate: 16000 Hz
+Input Channels: Mono
+Digital Gain: 3x
+
+MODEL CONFIGURATION
+Speech Recognition: Faster-Whisper Small INT8
+Translation: NLLB-200 Distilled 600M
+Processing Device: CPU
+Inference Mode: Offline
+
+LIVE TEST RESULTS
+
+Spoken Input:
+Hello, what are you doing?
+
+English:
+Hello, what are you doing?
+
+Hindi:
+हैलो, आप क्या कर रहे हैं?
+
+Telugu:
+హలో, మీరు ఏమి చేస్తున్నారు?
+
+MEASURED PERFORMANCE
+
+ASR Processing Time: 1.46 seconds
+Translation Processing Time: 1.72 seconds
+Combined Computation Time: 3.18 seconds
+
+English Transcript: Matched spoken input
+Hindi Translation: Successful
+Telugu Translation: Successful
+Unwanted Transcription During Tested Silence: Not observed
+
+AUTOMATED TEST RESULTS
+
+Total Tests: 9
+Passed: 9
+Failed: 0
+Pass Rate: 100%
+Latest Test Duration: 2.53 seconds
+Dependency Check: No broken requirements found.
+
+LIMITATIONS
+
+Results represent a single successful headset demonstration.
+Combined computation time is not end-to-end latency.
+Overall recognition and translation accuracy require further evaluation.
+Enhanced audio and dashboard integration require verification.
+
+FINAL STATUS
+
+Standalone offline multilingual transcription demonstrated successfully.
+Ready for integration handover.
