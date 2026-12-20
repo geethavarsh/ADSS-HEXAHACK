@@ -1,0 +1,4 @@
+check,expected,actual,status
+Local tests,Pass,,Pending
+Application integration,Working,,Pending
+Requirement acceptance,Meets NFR.2 and NFR.3,,Pending

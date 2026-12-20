@@ -1,0 +1,1 @@
+Not run: isolated application endpoint and test credentials not configured.
